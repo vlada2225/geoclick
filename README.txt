@@ -127,3 +127,12 @@ VERZE 3.18 – NEVIDITELNÉ ŘEKY
 
 
 Verze 3.19: Rozsirena pouze neviditelna klikaci zona rek z 16 na 28 CSS px. Viditelnost a styl odhalovani rek zustavaji beze zmeny.
+
+VERZE 3.20 – DOPLNĚNÉ KATEGORIE
+- Přidány kategorie Ostatní hydrosféra (48 položek) a Ostatní pojmy (60 položek) podle souboru Pojmy - upravené.xlsx.
+- Nová vrstva other_geography.geojson obsahuje cílové geometrie z Natural Earth 1:10m a ručně umístěné přibližné klikací plochy tam, kde Natural Earth neposkytl odpovídající geometrii.
+- Geometrie jsou v EPSG:4326; vykresluje je D3 stejnou Robinsonovou projekcí jako podklad.
+- Cílové geometrie jsou před odpovědí neviditelné; po správné odpovědi se odhalí zeleně a po třetím chybném pokusu žlutě.
+- Přibližné polohy jsou označeny ve `other_geography_mapping.csv` sloupcem `approximate` a zdrojem `manual approximate locator`.
+- Klikací šířka říčních linií zvýšena na 48 CSS px (bez změny viditelné šířky).
+- Upozornění: některé objekty (zejména průplavy, vodopády a menší zálivy) mají záměrně orientační klikací oblast, nikoli přesnou kartografickou hranici.

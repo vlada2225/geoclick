@@ -18,3 +18,9 @@
 .river-line.revealed{stroke:#f2c14e}
 .river-line.wrong{stroke:transparent}
 .river-hit{fill:none;stroke:rgba(0,0,0,0);stroke-linecap:round;stroke-linejoin:round;pointer-events:none;cursor:crosshair}
+
+/* Ostatni pojmy: geometrie je neviditelna do odhaleni, ale klikatelna. */
+.other-target{fill:rgba(0,0,0,0);stroke:rgba(0,0,0,0);stroke-width:1px;pointer-events:none;cursor:crosshair}
+.other-target.correct{fill:#4fc28b;fill-opacity:.68;stroke:#147b58;stroke-width:2px}
+.other-target.revealed{fill:#f6df9b;fill-opacity:.72;stroke:#b58a2d;stroke-width:2px}
+.other-target.wrong{fill:transparent;stroke:transparent}

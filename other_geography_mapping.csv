@@ -1,0 +1,109 @@
+﻿name,category,source,geometry_type,approximate
+Adenský záliv,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Asuánská nádrž,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Báb al-Mandáb,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Čadské jezero,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Guinejský záliv,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Okawango,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Rudé moře,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Suezský průplav,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Tana,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Tanganika,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Turkana,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Ukerewe,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Velká Syrta,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Viktoriiny vodopády,Ostatní hydrosféra,ne_10m_geography_regions_points.shp,Polygon,False
+Arabské moře,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Aralské jezero,Ostatní hydrosféra,ne_10m_lakes_historic.shp,Polygon,False
+Bajkal,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Barentsovo moře,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Bengálský záliv,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Hormuzský průliv,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Issyk-kul,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Kaspické moře,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Mrtvé moře,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Ochotské moře,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Perský záliv,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Tajmyr,Ostatní hydrosféra,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Vanské jezero,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Žluté moře,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Tasmanovo moře,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Iguacu,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Itaipu,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Magalhãesův průliv,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Maracaibský záliv,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Salar de Uyuni,Ostatní hydrosféra,ne_10m_geography_regions_polys.shp,Polygon,False
+Salinas Grande,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Titicaca,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Beringův průliv,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Erijské jezero,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Hořejší jezero,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Hudsonův záliv,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Huronské jezero,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Chesapeakeská zátoka,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Jamesova zátoka,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Mexický záliv,Ostatní hydrosféra,ne_10m_geography_marine_polys.shp,Polygon,False
+Michiganské j.,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Niagarské vodopády,Ostatní hydrosféra,ne_10m_geography_regions_points.shp,Polygon,False
+Panamský průplav,Ostatní hydrosféra,manual approximate locator,Polygon,True
+Velké Solné jezero,Ostatní hydrosféra,ne_10m_lakes.shp,Polygon,False
+Arabská poušť,Ostatní pojmy,manual approximate locator,Polygon,True
+Assalská prol.,Ostatní pojmy,ne_10m_lakes.shp,Polygon,False
+Danaklijská prol.,Ostatní pojmy,manual approximate locator,Polygon,True
+Džerba,Ostatní pojmy,manual approximate locator,Polygon,True
+Kalahari,Ostatní pojmy,manual approximate locator,Polygon,True
+Luanda-Katanga,Ostatní pojmy,manual approximate locator,Polygon,True
+Masajská step,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Namib,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Nubijská poušť,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Réunion,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Sahara,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Serengeti,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Velký západní Erg,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Zanzibar,Ostatní pojmy,manual approximate locator,Polygon,True
+Andamany,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Bali,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Borneo,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Cejlon,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Celebes,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Čukotka,Ostatní pojmy,manual approximate locator,Polygon,True
+Ferganská kotlina,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Gobi,Ostatní pojmy,manual approximate locator,Polygon,True
+Jáva,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Kamčatka,Ostatní pojmy,manual approximate locator,Polygon,True
+Karakum,Ostatní pojmy,manual approximate locator,Polygon,True
+Kurily,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Kyzylkum,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Luzon,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Malá Asie,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Malé Sundy,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Mindanao,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Moluky,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Nikobary,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Přední Indie,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Rjúkjú,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Sachalin,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Sinaj,Ostatní pojmy,manual approximate locator,Polygon,True
+Sumatra,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Taklamakan,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Zadní Indie,Ostatní pojmy,manual approximate locator,Polygon,True
+Země Františka Josefa,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Velká útesová bariéra,Ostatní pojmy,ne_10m_geography_marine_polys.shp,Polygon,False
+Velká Viktoriina poušť,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Velké Sundy,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Atacama,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Falklandy,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Galapágy,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Laplatská nížina,Ostatní pojmy,manual approximate locator,Polygon,True
+mys Dobré naděje,Ostatní pojmy,ne_10m_geography_regions_points.shp,Polygon,False
+mys Horn,Ostatní pojmy,ne_10m_geography_regions_points.shp,Polygon,False
+Ohňová země,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Patagonie,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Yukatán,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Aleuty,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
+Bahamy,Ostatní pojmy,manual approximate locator,Polygon,True
+Hispaniola,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Jamajka,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Kajmanské ostrovy,Ostatní pojmy,manual approximate locator,Polygon,True
+Kuba,Ostatní pojmy,ne_10m_geography_regions_polys.shp,Polygon,False
+Labrador,Ostatní pojmy,ne_10m_geography_regions_polys.shp,MultiPolygon,False
