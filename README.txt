@@ -157,3 +157,8 @@ Opraven směr vykreslování vnějších a vnitřních prstenců polygonů ve vr
 VERZE 3.25 – OPRAVA ORIENTACE VNITŘNÍCH PRSTENCŮ
 - Geometrie obou samostatných vrstev byly normalizovány pro D3: vnější prstence po směru hodinových ručiček, vnitřní prstence proti směru hodinových ručiček.
 - Ověřena topologická validita všech 108 prvků a orientace všech vnějších i vnitřních prstenců.
+
+
+VERZE 3.26 – BODOVÉ CÍLE PRO OSTATNÍ KATEGORIE
+
+Ostatní hydrosféra a Ostatní pojmy používají samostatné GeoJSON vrstvy s bodovou geometrií. Každý původní polygon byl převeden na reprezentativní bod uvnitř objektu. Klikání používá toleranci 26 CSS px v mapovém měřítku a barevné vyhodnocení obarví pouze konkrétní bod. Tím se zcela odstraňuje riziko, že chybný polygon vyplní celý svět.
