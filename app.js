@@ -210,12 +210,12 @@ function pick(f){
  if(correct){locked=true;answered++;score++;streak++;best=Math.max(best,streak);$('feedback').textContent='✓ Správně!';$('feedback').className='good';
    if(category==='Státy a regiony')d3.selectAll('.country').filter(d=>d===f).classed('correct',true);
    else if(category==='Řeky'){d3.selectAll('.river-line').filter(d=>d===f).classed('correct',true);resizeRiverStrokes(d3.zoomTransform(d3.select('#map').node()).k)}
-   else if(category==='Ostatní hydrosféra')d3.selectAll('.hydro-target').filter(d=>d===f).classed('correct',true);
-   else if(category==='Ostatní pojmy')d3.selectAll('.other-target').filter(d=>d===f).classed('correct',true);
+   else if(category==='Ostatní hydrosféra'){const target=d3.selectAll('.hydro-target').filter(d=>d===f);target.classed('wrong',false).classed('correct',attemptsThisQuestion===0).classed('revealed',attemptsThisQuestion>0);}
+   else if(category==='Ostatní pojmy'){const target=d3.selectAll('.other-target').filter(d=>d===f);target.classed('wrong',false).classed('correct',attemptsThisQuestion===0).classed('revealed',attemptsThisQuestion>0);}
    else if(category==='Města')markPoint(f,'city');
    else if(f.geometry.type==='Point')markPoint(f,'orog');else d3.selectAll('.orog-polygon').filter(d=>d===f).classed('correct',true);
    stats();$('progress').style.width=(answered/questions.length*100)+'%';$('progressText').textContent=`${answered} / ${questions.length}`;$('next').disabled=true;$('next').textContent='Další pojem se načítá…';advanceTimer=setTimeout(()=>{if(active&&locked)show()},650);
- }else{if(category==='Státy a regiony')d3.selectAll('.country').filter(d=>d===f).classed('wrong',true);if(category==='Řeky')d3.selectAll('.river-line').filter(d=>d===f).classed('wrong',true);if(category==='Ostatní hydrosféra')d3.selectAll('.hydro-target').filter(d=>d===f).classed('wrong',true);if(category==='Ostatní pojmy')d3.selectAll('.other-target').filter(d=>d===f).classed('wrong',true);if(category==='Orografie'&&f.geometry.type!=='Point')d3.selectAll('.orog-polygon').filter(d=>d===f).classed('wrong',true);wrongAttempt()}
+ }else{if(category==='Státy a regiony')d3.selectAll('.country').filter(d=>d===f).classed('wrong',true);if(category==='Řeky')d3.selectAll('.river-line').filter(d=>d===f).classed('wrong',true);if(category==='Ostatní hydrosféra')d3.selectAll('.hydro-target').filter(d=>d===f).classed('wrong',true).classed('correct',false).classed('revealed',false);if(category==='Ostatní pojmy')d3.selectAll('.other-target').filter(d=>d===f).classed('wrong',true).classed('correct',false).classed('revealed',false);if(category==='Orografie'&&f.geometry.type!=='Point')d3.selectAll('.orog-polygon').filter(d=>d===f).classed('wrong',true);wrongAttempt()}
 }
 function wrongAttempt(){if(!active||!current||locked)return;wrong++;attemptsThisQuestion++;streak=0;if(attemptsThisQuestion>=3){locked=true;answered++;$('feedback').textContent='Třetí chybný pokus — správná poloha je označena žlutě.';$('feedback').className='bad';const category=$('filter').value;
  if(category==='Státy a regiony')d3.selectAll('.country').filter(d=>d===current.feature).classed('revealed',true).classed('wrong',false);

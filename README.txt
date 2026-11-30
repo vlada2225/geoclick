@@ -141,8 +141,11 @@ VERZE 3.20 – DOPLNĚNÉ KATEGORIE
 VERZE 3.21 – OPRAVA KLIKANI OSTATNICH POJMU
 Klikani v kategoriich Ostatni hydrosfera a Ostatni pojmy je vyhodnocovano geograficky pres invertovanou projekci a d3.geoContains, s doplnkovou toleranci 34 px kolem centroidu pro male/uzke objekty.
 
-VERZE 3.22 – ODDĚLENÉ DATOVÉ VRSTVY
+VERZE 3.23 – ODDĚLENÉ DATOVÉ VRSTVY
 - Ostatní hydrosféra načítá výhradně other_hydrosphere.geojson (48 prvků).
 - Ostatní pojmy načítají výhradně other_terms.geojson (60 prvků).
 - Každá kategorie má vlastní SVG skupinu a vlastní seznam geometrií.
 - Původní společný other_geography.geojson se již v aplikaci nenačítá.
+
+
+GeoClick 3.23: Opraveno barevné vyhodnocení samostatných vrstev Ostatní hydrosféra a Ostatní pojmy. Chybně označené objekty se zobrazí červeně; správná odpověď na první pokus zeleně, po předchozím chybném pokusu žlutě; po třech chybných pokusech se správná poloha odhalí žlutě.

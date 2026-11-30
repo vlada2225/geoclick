@@ -23,4 +23,4 @@
 .hydro-target,.other-target{fill:rgba(0,0,0,0);stroke:rgba(0,0,0,0);stroke-width:1px;pointer-events:none;cursor:crosshair}
 .hydro-target.correct,.other-target.correct{fill:#4fc28b;fill-opacity:.68;stroke:#147b58;stroke-width:2px}
 .hydro-target.revealed,.other-target.revealed{fill:#f6df9b;fill-opacity:.72;stroke:#b58a2d;stroke-width:2px}
-.hydro-target.wrong,.other-target.wrong{fill:transparent;stroke:transparent}
+.hydro-target.wrong,.other-target.wrong{fill:#f4b5a9;fill-opacity:.72;stroke:#bb5144;stroke-width:2px}
