@@ -149,3 +149,7 @@ VERZE 3.23 – ODDĚLENÉ DATOVÉ VRSTVY
 
 
 GeoClick 3.23: Opraveno barevné vyhodnocení samostatných vrstev Ostatní hydrosféra a Ostatní pojmy. Chybně označené objekty se zobrazí červeně; správná odpověď na první pokus zeleně, po předchozím chybném pokusu žlutě; po třech chybných pokusech se správná poloha odhalí žlutě.
+
+
+VERZE 3.24 – OPRAVA ORIENTACE POLYGONŮ
+Opraven směr vykreslování vnějších a vnitřních prstenců polygonů ve vrstvách other_hydrosphere.geojson a other_terms.geojson. D3 geografické vykreslování interpretuje orientaci prstenců sféricky; nesprávný směr mohl způsobit vykreslení doplňkové plochy téměř přes celý svět.
