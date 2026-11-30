@@ -136,3 +136,7 @@ VERZE 3.20 – DOPLNĚNÉ KATEGORIE
 - Přibližné polohy jsou označeny ve `other_geography_mapping.csv` sloupcem `approximate` a zdrojem `manual approximate locator`.
 - Klikací šířka říčních linií zvýšena na 48 CSS px (bez změny viditelné šířky).
 - Upozornění: některé objekty (zejména průplavy, vodopády a menší zálivy) mají záměrně orientační klikací oblast, nikoli přesnou kartografickou hranici.
+
+
+VERZE 3.21 – OPRAVA KLIKANI OSTATNICH POJMU
+Klikani v kategoriich Ostatni hydrosfera a Ostatni pojmy je vyhodnocovano geograficky pres invertovanou projekci a d3.geoContains, s doplnkovou toleranci 34 px kolem centroidu pro male/uzke objekty.

@@ -12,7 +12,7 @@ function map(){
   const otherLayer=d3.select('#other-geography');
   const countryLayer=d3.select('#countries'),riverLayer=d3.select('#rivers'),cityLayer=d3.select('#cities'),polyLayer=d3.select('#orography-polygons'),pointLayer=d3.select('#orography-points');
   countryLayer.selectAll('path').data(features).join('path').attr('class','country').attr('d',path).on('click',function(event,f){if($('filter').value==='Státy a regiony'&&active){event.stopPropagation();pick(f)}});
-  otherLayer.selectAll('.other-target').data(otherGeoFeatures).join('path').attr('class','other-target').attr('d',path).on('click',function(event,f){if(['Ostatní hydrosféra','Ostatní pojmy'].includes($('filter').value)&&active&&!locked){event.stopPropagation();pick(f)}});
+  otherLayer.selectAll('.other-target').data(otherGeoFeatures).join('path').attr('class','other-target').attr('d',path).attr('pointer-events','none');
   riverLayer.selectAll('.river-line').data(riverFeatures).join('path').attr('class','river-line').attr('d',path);
   riverLayer.selectAll('.river-hit').data(riverFeatures).join('path').attr('class','river-hit').attr('d',path).attr('pointer-events','none').on('click',function(event,f){if($('filter').value==='Řeky'&&active&&!locked){event.stopPropagation();pick(f)}});
   resizeRiverStrokes(1);
@@ -41,7 +41,25 @@ function map(){
   svg.call(zoomBehavior).on('dblclick.zoom',null);
   window.addEventListener('resize',()=>resizeRiverStrokes(d3.zoomTransform(svg.node()).k));
   svg.on('click.river-miss',function(){
-    if(['Řeky','Ostatní hydrosféra','Ostatní pojmy'].includes($('filter').value)&&active&&current&&!locked)wrongAttempt();
+    if($('filter').value==='Řeky'&&active&&current&&!locked)wrongAttempt();
+  });
+  // Ostatní geografické objekty: vyhodnocení přes geografickou polohu kliknutí,
+  // nikoli přes SVG hit-testing průhledných polygonů. Funguje i při zoomu.
+  svg.on('click.other-hit',function(event){
+    const category=$('filter').value;
+    if(!['Ostatní hydrosféra','Ostatní pojmy'].includes(category)||!active||!current||locked)return;
+    const point=d3.pointer(event,this);
+    const transform=d3.zoomTransform(this);
+    const base=transform.invert(point);
+    const lonlat=projection.invert(base);
+    let hit=!!(lonlat&&d3.geoContains(current.feature,lonlat));
+    // Malá klikací tolerance pro úzké nebo bodově lokalizované objekty.
+    if(!hit){
+      const centroid=d3.geoCentroid(current.feature);
+      const xy=projection(centroid);
+      if(xy){const screen=transform.apply(xy);const rect=this.getBoundingClientRect();const tolerance=34*(1200/Math.max(1,rect.width));hit=Math.hypot(screen[0]-point[0],screen[1]-point[1])<=tolerance;}
+    }
+    if(hit)pick(current.feature);else wrongAttempt();
   });
   svg.on('click.city-orog',function(event){
     const category=$('filter').value;if(!active||!current||locked)return;
@@ -88,7 +106,7 @@ function resizeRiverStrokes(k){
  d3.select('#rivers').selectAll('.river-hit').style('stroke-width',48*responsiveScale/k+'px');
 }
 function setRiverInteraction(){d3.select('#rivers').selectAll('.river-hit').style('pointer-events',active&&$('filter').value==='Řeky'?'stroke':'none')}
-function setOtherInteraction(){const category=$('filter').value;d3.select('#other-geography').selectAll('.other-target').style('pointer-events',active&&['Ostatní hydrosféra','Ostatní pojmy'].includes(category)?function(d){return d.properties.category===category?'all':'none'}:'none')}
+function setOtherInteraction(){d3.select('#other-geography').selectAll('.other-target').style('pointer-events','none')}
 function riverMatch(term){const n=norm(term.name);return riverFeatures.find(f=>norm(f.properties.name)===n)}
 function resetColors(){d3.selectAll('.country,.orog-polygon,.river-line,.other-target').classed('wrong',false).classed('revealed',false).classed('correct',false);d3.select('#cities').selectAll('*').remove();d3.select('#orography-points').selectAll('.orog-mark').remove()}
 function clearWrongMarks(){d3.selectAll('.country,.orog-polygon,.river-line,.other-target').classed('wrong',false).classed('revealed',false)}
