@@ -1,3 +1,28 @@
+GeoClick 3.27 – rozšíření seznamu pojmů
+---------------------------------------
+Seznam terms.json byl aktualizován podle souboru druhy_seznam_zemepisnych_pojmu.xlsx.
+Původní pojmy zůstaly zachovány; doplněno bylo 104 nových pojmů:
+- Státy a regiony: 160
+- Města: 180
+- Orografie: 42
+- Řeky: 45
+- Ostatní hydrosféra: 60
+- Ostatní pojmy: 82
+Celkem: 569 pojmů.
+
+Nově doplněné lokace jsou v některých případech reprezentovány orientačním bodem
+namísto polygonu nebo říční linie. Jde o záměrné zjednodušení pro spolehlivé
+klikání v kvízu; bod označuje přibližnou polohu objektu, nikoli jeho hranice
+nebo celý průběh. Tyto prvky mají v GeoJSON properties approximate=true.
+
+U nových bodových cílů:
+- státy a regiony používají klikací toleranci 28 px,
+- řeky používají bodový cíl s tolerancí 28 px,
+- města a orografie zachovávají stávající bodovou toleranci,
+- hydrosféra a ostatní pojmy používají samostatné bodové geometrie.
+
+Historie a původní poznámky k projektu
+--------------------------------------
 GeoClick 3.5
 ===========
 

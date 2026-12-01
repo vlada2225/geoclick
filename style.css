@@ -24,3 +24,13 @@
 .hydro-target.correct,.other-target.correct{fill:#4fc28b;fill-opacity:.68;stroke:#147b58;stroke-width:2px}
 .hydro-target.revealed,.other-target.revealed{fill:#f6df9b;fill-opacity:.72;stroke:#b58a2d;stroke-width:2px}
 .hydro-target.wrong,.other-target.wrong{fill:#f4b5a9;fill-opacity:.72;stroke:#bb5144;stroke-width:2px}
+
+/* Bodové náhradní cíle pro nově doplněné pojmy. */
+.country-point{fill:#fff;stroke:#596b63;stroke-width:1.2px;cursor:crosshair}
+.country-point.correct{fill:#4fc28b;stroke:#147b58;stroke-width:2px}
+.country-point.wrong{fill:#f4b5a9;stroke:#bb5144;stroke-width:2px}
+.country-point.revealed{fill:#f6df9b;stroke:#b58a2d;stroke-width:2px}
+.river-point{fill:transparent;stroke:transparent;stroke-width:1px;pointer-events:none}
+.river-point.correct{fill:#16a36a;stroke:#fff;stroke-width:2.5px}
+.river-point.revealed{fill:#f2c14e;stroke:#8b6412;stroke-width:2.5px}
+.river-point.wrong{fill:#f4b5a9;stroke:#bb5144;stroke-width:2px}

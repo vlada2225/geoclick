@@ -8,14 +8,14 @@ function match(t){let n=norm(aliases[t.name]||t.name);return features.find(f=>[f
 function orogTarget(term){return {term,polygons:orogPolygons.filter(f=>norm(f.properties.quiz_term||f.properties.name)===norm(term.name)),points:orogPoints.filter(f=>norm(f.properties.name)===norm(term.name))}}
 function map(){
   projection=d3.geoRobinson().fitExtent([[12,12],[1188,638]],{type:'Sphere'});
-  const path=d3.geoPath(projection),svg=d3.select('#map');
+  const path=d3.geoPath(projection).pointRadius(7),svg=d3.select('#map');
   const hydroLayer=d3.select('#other-hydrosphere');
   const otherTermLayer=d3.select('#other-terms');
   const countryLayer=d3.select('#countries'),riverLayer=d3.select('#rivers'),cityLayer=d3.select('#cities'),polyLayer=d3.select('#orography-polygons'),pointLayer=d3.select('#orography-points');
-  countryLayer.selectAll('path').data(features).join('path').attr('class','country').attr('d',path).on('click',function(event,f){if($('filter').value==='Státy a regiony'&&active){event.stopPropagation();pick(f)}});
+  countryLayer.selectAll('path').data(features).join('path').attr('class',d=>d.geometry.type==='Point'?'country country-point':'country').attr('d',path).on('click',function(event,f){if($('filter').value==='Státy a regiony'&&active){event.stopPropagation();pick(f)}});
   hydroLayer.selectAll('.hydro-target').data(hydrosphereFeatures).join('path').attr('class','hydro-target').attr('d',path).attr('pointer-events','none');
   otherTermLayer.selectAll('.other-target').data(otherTermFeatures).join('path').attr('class','other-target').attr('d',path).attr('pointer-events','none');
-  riverLayer.selectAll('.river-line').data(riverFeatures).join('path').attr('class','river-line').attr('d',path);
+  riverLayer.selectAll('.river-line').data(riverFeatures).join('path').attr('class',d=>d.geometry.type==='Point'?'river-line river-point':'river-line').attr('d',path);
   riverLayer.selectAll('.river-hit').data(riverFeatures).join('path').attr('class','river-hit').attr('d',path).attr('pointer-events','none').on('click',function(event,f){if($('filter').value==='Řeky'&&active&&!locked){event.stopPropagation();pick(f)}});
   resizeRiverStrokes(1);
   polyLayer.selectAll('path').data(orogPolygons).join('path').attr('class','orog-polygon').attr('d',path).on('click',function(event,f){if($('filter').value==='Orografie'&&active){event.stopPropagation();pick(f)}});
@@ -43,8 +43,15 @@ function map(){
 });
   svg.call(zoomBehavior).on('dblclick.zoom',null);
   window.addEventListener('resize',()=>resizeRiverStrokes(d3.zoomTransform(svg.node()).k));
-  svg.on('click.river-miss',function(){
-    if($('filter').value==='Řeky'&&active&&current&&!locked)wrongAttempt();
+  svg.on('click.river-miss',function(event){
+    if($('filter').value!=='Řeky'||!active||!current||locked)return;
+    if(current.feature.geometry.type==='Point'){
+      const point=d3.pointer(event,this),transform=d3.zoomTransform(this);
+      const xy=projection(current.feature.geometry.coordinates);
+      const screen=xy&&transform.apply(xy);
+      if(screen&&Math.hypot(screen[0]-point[0],screen[1]-point[1])<=28)pick(current.feature);
+      else wrongAttempt();
+    }else wrongAttempt();
   });
   // Ostatní geografické objekty: vyhodnocení přes geografickou polohu kliknutí,
   // nikoli přes SVG hit-testing průhledných polygonů. Funguje i při zoomu.
@@ -81,6 +88,12 @@ function map(){
     const rect=this.getBoundingClientRect();
     const tolerance=20*(1200/Math.max(1,rect.width));
     const geom=current.feature.geometry;
+    if(geom.type==='Point'){
+      const xy=projection(geom.coordinates),screen=xy&&transform.apply(xy);
+      if(screen&&Math.hypot(screen[0]-point[0],screen[1]-point[1])<=28)pick(current.feature);
+      else wrongAttempt();
+      return;
+    }
     const polygons=geom.type==='Polygon'?[geom.coordinates]:
                    geom.type==='MultiPolygon'?geom.coordinates:[];
     let nearest=Infinity;
